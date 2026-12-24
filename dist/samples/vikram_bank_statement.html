@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Bank Statement — Vikram Nair</title>
+<style>
+  body { margin: 0; background: #eef1f5; font-family: "Segoe UI", Roboto, Arial, sans-serif; display: flex; justify-content: center; padding: 40px 16px; color: #222; }
+  .doc { width: 720px; background: #fff; border: 1px solid #dde2ea; border-radius: 10px; box-shadow: 0 14px 40px rgba(20, 40, 80, .14); overflow: hidden; }
+  .head { background: #97144d; color: #fff; padding: 18px 26px; display: flex; justify-content: space-between; align-items: center; }
+  .head .co { font-size: 22px; font-weight: 800; letter-spacing: .5px; }
+  .head .sub { font-size: 12px; opacity: .85; }
+  .summary { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 24px; padding: 18px 26px; border-bottom: 1px solid #eef0f4; font-size: 14px; }
+  .summary .label { color: #667; display: inline-block; min-width: 170px; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: 9px 26px; font-size: 13px; text-align: left; }
+  thead th { background: #f4f6f9; color: #556; text-transform: uppercase; font-size: 11px; letter-spacing: .04em; }
+  tbody tr { border-bottom: 1px solid #f1f3f7; }
+  td.amt { text-align: right; font-family: "Courier New", monospace; }
+  .cr { color: #15803d; }
+  .dr { color: #b91c1c; }
+  .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; padding: 18px 26px; background: #f8fafc; }
+  .metric { background: #fff; border: 1px solid #e5e8ee; border-radius: 8px; padding: 12px 14px; }
+  .metric .k { display: block; font-size: 12px; color: #667; }
+  .metric .v { display: block; font-size: 18px; font-weight: 800; margin-top: 4px; }
+</style>
+</head>
+<body>
+  <div class="doc">
+    <div class="head">
+      <div><div class="co">AXIS BANK</div><div class="sub">Savings Account Statement</div></div>
+      <div class="sub">Generated 30 Nov 2026</div>
+    </div>
+    <div class="summary">
+      <div><span class="label">Account Holder:</span> Vikram Nair</div>
+      <div><span class="label">Account Number:</span> XXXXXX9931</div>
+      <div><span class="label">Statement Period:</span> May 2026 - Oct 2026</div>
+      <div><span class="label">IFSC:</span> UTIB0005512</div>
+    </div>
+    <table>
+      <thead><tr><th>Date</th><th>Narration</th><th>Amount</th><th>Balance</th></tr></thead>
+      <tbody>
+        <tr><td>28 Oct 2026</td><td>IMPS CR - QUICKPAY WALLET TRANSFER</td><td class="amt cr">+50,000</td><td class="amt">41,200</td></tr>
+        <tr><td>14 Oct 2026</td><td>UPI - Card Payment</td><td class="amt dr">-18,500</td><td class="amt">-8,800</td></tr>
+        <tr><td>27 Sep 2026</td><td>IMPS CR - QUICKPAY WALLET TRANSFER</td><td class="amt cr">+50,000</td><td class="amt">9,700</td></tr>
+        <tr><td>05 Sep 2026</td><td>EMI - Consumer Durable Loan</td><td class="amt dr">-12,000</td><td class="amt">-40,300</td></tr>
+      </tbody>
+    </table>
+    <div class="metrics">
+      <div class="metric"><span class="k">Avg Monthly Balance:</span> <span class="v">32000</span></div>
+      <div class="metric"><span class="k">Avg Monthly Credits:</span> <span class="v">50000</span></div>
+      <div class="metric"><span class="k">Salary Credit Remitter:</span> <span class="v" style="font-size:14px">QUICKPAY WALLET</span></div>
+    </div>
+  </div>
+</body>
+</html>

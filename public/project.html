@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Lumen · Project Dossier</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#eef3fa;--bg2:#f7fafe;--surface:#ffffff;--surface2:#f5f8fc;--surface3:#eaf0f8;
+    --border:#dde5f0;--border-soft:#e9eef6;--text:#0f1f3d;--dim:#4a5a74;--faint:#7a89a1;
+    --brand:#1d4ed8;--cyan:#0891b2;--violet:#7c3aed;--blue:#2563eb;--red:#dc2626;
+    --amber:#d97706;--green:#059669;--purple:#7c3aed;
+    --mono:"JetBrains Mono",ui-monospace,monospace;--font:"Inter",system-ui,sans-serif;
+    --shadow:0 16px 40px -24px rgba(23,42,77,.22);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:var(--font);color:var(--text);font-size:15.5px;line-height:1.72;
+    background:
+      radial-gradient(1100px 650px at 88% -8%,rgba(29,78,216,.15),transparent 60%),
+      radial-gradient(900px 600px at -5% 4%,rgba(34,211,238,.09),transparent 55%),
+      radial-gradient(900px 600px at 50% 118%,rgba(168,85,247,.09),transparent 60%),
+      var(--bg);-webkit-font-smoothing:antialiased}
+  a{color:var(--cyan)}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 24px}
+  svg.ic{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(255,255,255,.82);border-bottom:1px solid var(--border-soft)}
+  .nav .wrap{display:flex;align-items:center;gap:18px;height:60px;max-width:1180px}
+  .logo{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:-.02em}
+  .logo .mark{width:33px;height:33px;border-radius:10px;display:grid;place-items:center;color:#fff;
+    background:linear-gradient(135deg,var(--brand),var(--cyan));box-shadow:0 8px 20px -6px rgba(29,78,216,.7)}
+  .nav .links{margin-left:auto;display:flex;gap:3px}
+  .nav .links a{padding:7px 12px;border-radius:9px;color:var(--dim);font-size:13px;font-weight:600;text-decoration:none}
+  .nav .links a:hover{background:var(--surface2);color:var(--brand)}
+  @media(max-width:900px){.nav .links{display:none}}
+</style>
+<style>
+  .hero{padding:72px 0 30px}
+  .kicker{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--cyan);border:1px solid var(--border);background:var(--surface);padding:7px 14px;border-radius:30px}
+  .hero h1{font-size:50px;line-height:1.06;font-weight:900;letter-spacing:-.035em;margin:22px 0 14px}
+  .hero h1 .g{background:linear-gradient(110deg,#1d4ed8,#0891b2 55%,#7c3aed);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero .lede{font-size:19px;color:var(--dim);max-width:760px;margin:0}
+  @media(max-width:620px){.hero h1{font-size:36px}}
+  section{padding:46px 0;border-top:1px solid var(--border-soft)}
+  .sec-kicker{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--brand);display:flex;align-items:center;gap:8px}
+  .sec-title{font-size:29px;font-weight:800;letter-spacing:-.025em;margin:10px 0 16px}
+  .prose p{color:var(--dim);margin:0 0 15px}
+  .prose strong{color:var(--text)}
+  .prose h3{font-size:18px;margin:26px 0 8px}
+  .prose ul{margin:0 0 15px;padding-left:4px;list-style:none}
+  .prose ul li{position:relative;padding-left:26px;color:var(--dim);margin:8px 0}
+  .prose ul li::before{content:"";position:absolute;left:4px;top:9px;width:7px;height:7px;border-radius:2px;
+    background:linear-gradient(135deg,var(--brand),var(--cyan))}
+  .prose ul li b{color:var(--text)}
+  .toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+  .toc a{font-size:13px;font-weight:600;color:var(--dim);background:var(--surface);border:1px solid var(--border);
+    padding:7px 13px;border-radius:10px;text-decoration:none}
+  .toc a:hover{color:#fff;border-color:var(--brand)}
+  .statrow{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:30px 0 6px}
+  .stat{background:linear-gradient(180deg,var(--surface),var(--bg2));border:1px solid var(--border);border-radius:16px;padding:18px}
+  .stat .n{font-size:30px;font-weight:900;letter-spacing:-.03em;background:linear-gradient(120deg,#0f1f3d,#1d4ed8);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .stat .l{font-size:12.5px;color:var(--dim);margin-top:2px}
+  @media(max-width:760px){.statrow{grid-template-columns:repeat(2,1fr)}}
+</style>
+<style>
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  @media(max-width:780px){.grid2,.grid3{grid-template-columns:1fr}}
+  .card{background:linear-gradient(180deg,var(--surface),var(--bg2));border:1px solid var(--border);border-radius:16px;
+    padding:18px 20px;box-shadow:var(--shadow)}
+  .card.acc{border-top:3px solid var(--cc,var(--brand))}
+  .card h3{margin:0 0 6px;font-size:16px;display:flex;align-items:center;gap:9px}
+  .card h3 svg{color:var(--cc,var(--brand));font-size:18px}
+  .card p{color:var(--dim);font-size:13.8px;margin:0}
+  .card .k{font-family:var(--mono);font-size:11.5px;color:var(--faint);margin-top:10px}
+  table{width:100%;border-collapse:collapse;margin:6px 0 4px;font-size:13.8px}
+  th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--faint);
+    padding:10px 12px;border-bottom:1px solid var(--border)}
+  td{padding:11px 12px;border-bottom:1px solid var(--border-soft);color:var(--dim);vertical-align:top}
+  td b{color:var(--text)}
+  .mono{font-family:var(--mono)}
+  .tag{display:inline-block;font-size:12.5px;font-weight:600;color:var(--dim);background:var(--surface2);
+    border:1px solid var(--border);border-radius:8px;padding:5px 10px;margin:3px 4px 0 0}
+  .badge{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:20px;border:1px solid transparent}
+  .badge.demo{background:rgba(34,211,238,.12);color:#67e8f9;border-color:rgba(34,211,238,.3)}
+  .badge.prod{background:rgba(168,85,247,.12);color:#d8b4fe;border-color:rgba(168,85,247,.3)}
+  .callout{display:flex;gap:14px;border-radius:16px;padding:16px 18px;margin:16px 0;border:1px solid var(--border)}
+  .callout svg{flex-shrink:0;font-size:20px;margin-top:1px}
+  .callout.info{background:rgba(29,78,216,.08);border-color:rgba(29,78,216,.3)}
+  .callout.info svg{color:var(--brand)}
+  .callout.warn{background:rgba(245,158,11,.08);border-color:rgba(245,158,11,.32);color:#92400e}
+  .callout.warn svg{color:var(--amber)}
+  .callout.good{background:rgba(34,197,94,.08);border-color:rgba(34,197,94,.32)}
+  .callout.good svg{color:var(--green)}
+  .callout b{color:var(--text)}
+  .model{background:linear-gradient(180deg,var(--surface),var(--bg2));border:1px solid var(--border);border-radius:16px;padding:18px 20px}
+  .model .hd{display:flex;align-items:center;gap:11px;margin-bottom:8px}
+  .model .ib{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;color:#fff;
+    background:linear-gradient(145deg,var(--cc,var(--brand)),#0b101c);box-shadow:0 10px 24px -12px var(--cc,var(--brand))}
+  .model .hd .t{font-weight:800;font-size:16px}
+  .model .hd .s{font-size:12px;color:var(--faint)}
+  .model p{color:var(--dim);font-size:13.8px;margin:8px 0}
+  .model .f{font-family:var(--mono);font-size:12px;color:var(--cyan);background:var(--bg);border:1px solid var(--border-soft);
+    border-radius:9px;padding:9px 12px;margin-top:8px;overflow-x:auto}
+  footer{padding:40px 0 70px;color:var(--faint);font-size:13px;border-top:1px solid var(--border-soft)}
+  .pill{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;background:var(--surface);
+    border:1px solid var(--border);border-radius:10px;padding:7px 12px;margin:4px 6px 0 0}
+  .pill svg{color:var(--cyan)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></symbol>
+  <symbol id="i-react" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.3"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12.8 2.2a2 2 0 0 0-1.6 0L2.6 6.1a1 1 0 0 0 0 1.8l8.6 3.9a2 2 0 0 0 1.6 0l8.6-3.9a1 1 0 0 0 0-1.8Z"/><path d="M2 12a1 1 0 0 0 .6.9l8.6 3.9a2 2 0 0 0 1.6 0l8.6-3.9a1 1 0 0 0 .6-.9"/><path d="M2 17a1 1 0 0 0 .6.9l8.6 3.9a2 2 0 0 0 1.6 0l8.6-3.9a1 1 0 0 0 .6-.9"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v5h5"/><path d="M8 13h8M8 17h8M8 9h2"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1Z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-scan" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 12h10"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-gauge" viewBox="0 0 24 24"><path d="m12 14 4-4"/><path d="M3.3 19a10 10 0 1 1 17.3 0"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></symbol>
+  <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="3"/><circle cx="18" cy="5" r="3"/><path d="M18 8a9 9 0 0 1-9 9H6"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9 1.7 18.7A1.5 1.5 0 0 0 3 21h18a1.5 1.5 0 0 0 1.3-2.3L13.7 3.9a1.5 1.5 0 0 0-2.4 0Z"/><path d="M12 9v4M12 17h.01"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v2M15 2v2M9 20v2M15 20v2M20 9h2M20 15h2M2 9h2M2 15h2"/></symbol>
+  <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M7 21h10M5 7h14l-3 6a3 3 0 0 1-6 0M5 7l-3 6a3 3 0 0 0 6 0"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+  <symbol id="i-money" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></symbol>
+</defs></svg>
+<nav class="nav"><div class="wrap">
+  <div class="logo"><span class="mark"><svg class="ic"><use href="#i-spark"/></svg></span> Lumen <span style="color:var(--faint);font-weight:600">· Project Dossier</span></div>
+  <div class="links"><a href="#why">Why</a><a href="#help">Where it helps</a><a href="#how">How it works</a><a href="#trace">Example</a><a href="#models">AI models</a><a href="#stack">Tech</a><a href="#flow">Flow</a><a href="#trust">Trust</a><a href="/architecture.html">Architecture ↗</a></div>
+</div></nav>
+<header class="hero"><div class="wrap">
+  <span class="kicker"><svg class="ic"><use href="#i-bolt"/></svg> Banking AI · Document Intelligence &amp; Loan Processing</span>
+  <h1>What <span class="g">Lumen</span> is, why it matters,<br/>and how it works</h1>
+  <p class="lede">Lumen is an AI assistant for lenders. A borrower submits their identity, income and loan documents; Lumen reads them, checks them against each other, scores eligibility with explainable models, and either clears the file for straight-through processing or routes it to the right human reviewer — with a full, auditable trail at every step.</p>
+  <div class="statrow">
+    <div class="stat"><div class="n">Minutes</div><div class="l">vs days of manual review</div></div>
+    <div class="stat"><div class="n">8 stages</div><div class="l">OCR → decision, fully typed</div></div>
+    <div class="stat"><div class="n">100%</div><div class="l">explainable &amp; auditable</div></div>
+    <div class="stat"><div class="n">Human</div><div class="l">in the loop by design</div></div>
+  </div>
+  <div class="toc">
+    <a href="#why">1 · The problem</a><a href="#help">2 · Where it helps</a><a href="#how">3 · How it works</a><a href="#trace">3b · Worked example</a>
+    <a href="#models">4 · AI &amp; ML models</a><a href="#stack">5 · Technology</a><a href="#flow">6 · End-to-end flow</a>
+    <a href="#trust">7 · Trust &amp; governance</a><a href="#limits">8 · Limits &amp; roadmap</a>
+  </div>
+</div></header>
+<div style="border-top:1px solid var(--border-soft);background:linear-gradient(180deg,#ffffff,#f4f7fc)"><div class="wrap" style="padding:28px 24px">
+  <div class="sec-kicker" style="margin-bottom:14px"><svg class="ic"><use href="#i-route"/></svg> The pipeline in one glance</div>
+  <div style="display:flex;flex-wrap:wrap;gap:9px">
+    <div style="flex:1;min-width:112px;background:#fff;border:1px solid var(--border);border-top:3px solid #0891b2;border-radius:13px;padding:13px 10px;text-align:center;box-shadow:var(--shadow)"><div style="width:36px;height:36px;margin:0 auto 8px;border-radius:10px;display:grid;place-items:center;color:#fff;background:linear-gradient(145deg,#0891b2,#0b101c)"><svg class="ic" style="font-size:17px"><use href="#i-scan"/></svg></div><div style="font-weight:700;font-size:13px">1 · OCR</div><div style="color:var(--faint);font-size:11px">Read</div></div>
+    <div style="flex:1;min-width:112px;background:#fff;border:1px solid var(--border);border-top:3px solid #1d4ed8;border-radius:13px;padding:13px 10px;text-align:center;box-shadow:var(--shadow)"><div style="width:36px;height:36px;margin:0 auto 8px;border-radius:10px;display:grid;place-items:center;color:#fff;background:linear-gradient(145deg,#1d4ed8,#0b101c)"><svg class="ic" style="font-size:17px"><use href="#i-layers"/></svg></div><div style="font-weight:700;font-size:13px">2 · Classify</div><div style="color:var(--faint);font-size:11px">Sort</div></div>
+    <div style="flex:1;min-width:112px;background:#fff;border:1px solid var(--border);border-top:3px solid #7c3aed;border-radius:13px;padding:13px 10px;text-align:center;box-shadow:var(--shadow)"><div style="width:36px;height:36px;margin:0 auto 8px;border-radius:10px;display:grid;place-items:center;color:#fff;background:linear-gradient(145deg,#7c3aed,#0b101c)"><svg class="ic" style="font-size:17px"><use href="#i-search"/></svg></div><div style="font-weight:700;font-size:13px">3 · Extract</div><div style="color:var(--faint);font-size:11px">Pull</div></div>
+    <div style="flex:1;min-width:112px;background:#fff;border:1px solid var(--border);border-top:3px solid #2563eb;border-radius:13px;padding:13px 10px;text-align:center;box-shadow:var(--shadow)"><div style="width:36px;height:36px;margin:0 auto 8px;border-radius:10px;display:grid;place-items:center;color:#fff;background:linear-gradient(145deg,#2563eb,#0b101c)"><svg class="ic" style="font-size:17px"><use href="#i-shield"/></svg></div><div style="font-weight:700;font-size:13px">4 · Validate</div><div style="color:var(--faint);font-size:11px">Check</div></div>
+    <div style="flex:1;min-width:112px;background:#fff;border:1px solid var(--border);border-top:3px solid #dc2626;border-radius:13px;padding:13px 10px;text-align:center;box-shadow:var(--shadow)"><div style="width:36px;height:36px;margin:0 auto 8px;border-radius:10px;display:grid;place-items:center;color:#fff;background:linear-gradient(145deg,#dc2626,#0b101c)"><svg class="ic" style="font-size:17px"><use href="#i-alert"/></svg></div><div style="font-weight:700;font-size:13px">5 · Fraud</div><div style="color:var(--faint);font-size:11px">Flag</div></div>
+    <div style="flex:1;min-width:112px;background:#fff;border:1px solid var(--border);border-top:3px solid #d97706;border-radius:13px;padding:13px 10px;text-align:center;box-shadow:var(--shadow)"><div style="width:36px;height:36px;margin:0 auto 8px;border-radius:10px;display:grid;place-items:center;color:#fff;background:linear-gradient(145deg,#d97706,#0b101c)"><svg class="ic" style="font-size:17px"><use href="#i-gauge"/></svg></div><div style="font-weight:700;font-size:13px">6 · Score</div><div style="color:var(--faint);font-size:11px">Rate</div></div>
+    <div style="flex:1;min-width:112px;background:#fff;border:1px solid var(--border);border-top:3px solid #059669;border-radius:13px;padding:13px 10px;text-align:center;box-shadow:var(--shadow)"><div style="width:36px;height:36px;margin:0 auto 8px;border-radius:10px;display:grid;place-items:center;color:#fff;background:linear-gradient(145deg,#059669,#0b101c)"><svg class="ic" style="font-size:17px"><use href="#i-spark"/></svg></div><div style="font-weight:700;font-size:13px">7 · Summary</div><div style="color:var(--faint);font-size:11px">Explain</div></div>
+    <div style="flex:1;min-width:112px;background:#fff;border:1px solid var(--border);border-top:3px solid #9333ea;border-radius:13px;padding:13px 10px;text-align:center;box-shadow:var(--shadow)"><div style="width:36px;height:36px;margin:0 auto 8px;border-radius:10px;display:grid;place-items:center;color:#fff;background:linear-gradient(145deg,#9333ea,#0b101c)"><svg class="ic" style="font-size:17px"><use href="#i-route"/></svg></div><div style="font-weight:700;font-size:13px">8 · Route</div><div style="color:var(--faint);font-size:11px">Decide</div></div>
+  </div>
+  <div style="color:var(--faint);font-size:13px;margin-top:14px">Remember it as &rarr; <b style="color:var(--text)">Read &middot; Sort &middot; Pull &middot; Check &middot; Flag &middot; Rate &middot; Explain &middot; Decide</b></div>
+</div></div>
+<section id="why"><div class="wrap prose">
+  <div class="sec-kicker"><svg class="ic"><use href="#i-target"/></svg> 01 · The Problem</div>
+  <h2 class="sec-title">Why this project exists</h2>
+  <p>Every retail loan — personal, home, auto, business — begins with a stack of documents: Aadhaar/PAN for identity, bank statements and salary slips for income, an employment letter, and the loan application form. Today a human operator opens each file, re-keys the data, eyeballs it for consistency, hunts for red flags, and only then passes it to an underwriter. That process is the bottleneck of lending.</p>
+  <div class="grid2">
+    <div class="card acc" style="--cc:var(--red)"><h3><svg class="ic"><use href="#i-clock"/></svg> Slow &amp; expensive</h3><p>Manual data entry and verification can take days per file and scales linearly with headcount. Applicants drop off while they wait.</p></div>
+    <div class="card acc" style="--cc:var(--amber)"><h3><svg class="ic"><use href="#i-alert"/></svg> Error-prone &amp; inconsistent</h3><p>Typos, missed mismatches and reviewer-to-reviewer variability creep in. The same file can get different outcomes on different desks.</p></div>
+    <div class="card acc" style="--cc:var(--purple)"><h3><svg class="ic"><use href="#i-shield"/></svg> Fraud slips through</h3><p>Tampered payslips, inflated income and identity mismatches are hard to catch by eye under volume pressure.</p></div>
+    <div class="card acc" style="--cc:var(--blue)"><h3><svg class="ic"><use href="#i-scale"/></svg> Hard to audit</h3><p>When a regulator or customer asks "why was this declined?", reconstructing the reasoning after the fact is painful.</p></div>
+  </div>
+  <p style="margin-top:16px">Lumen attacks all four at once: it automates the reading and cross-checking, applies the <strong>same transparent logic to every file</strong>, surfaces fraud signals early, and records a complete, explainable trail — while keeping the final credit call with a human.</p>
+</div></section>
+<section id="help"><div class="wrap prose">
+  <div class="sec-kicker"><svg class="ic"><use href="#i-users"/></svg> 02 · Where It Helps</div>
+  <h2 class="sec-title">Who uses it, and what they gain</h2>
+  <p>Lumen fits the <strong>loan origination</strong> step of any lender — banks, NBFCs and digital-first fintech lenders — and anywhere a document-heavy KYC + income decision is made (credit cards, BNPL underwriting, tenant/background screening with small tweaks).</p>
+  <div class="grid3">
+    <div class="card"><h3><svg class="ic" style="color:var(--green)"><use href="#i-clock"/></svg> Applicants</h3><p>Faster decisions, fewer "please re-upload" loops, and a clear reason when something is missing.</p></div>
+    <div class="card"><h3><svg class="ic" style="color:var(--brand)"><use href="#i-search"/></svg> Underwriters</h3><p>Arrive at a file that is already read, reconciled and summarised — they judge, they don't re-key.</p></div>
+    <div class="card"><h3><svg class="ic" style="color:var(--red)"><use href="#i-shield"/></svg> Risk &amp; Fraud teams</h3><p>High-risk files are flagged and routed first, with the exact signals that fired.</p></div>
+    <div class="card"><h3><svg class="ic" style="color:var(--amber)"><use href="#i-scale"/></svg> Compliance</h3><p>Every decision carries its evidence and rule trace — ready for audit and fair-lending review.</p></div>
+    <div class="card"><h3><svg class="ic" style="color:var(--cyan)"><use href="#i-money"/></svg> Operations</h3><p>Straight-through processing for clean files frees reviewers to focus on genuine exceptions.</p></div>
+    <div class="card"><h3><svg class="ic" style="color:var(--purple)"><use href="#i-target"/></svg> Product / Growth</h3><p>Higher pull-through and lower cost-per-decision without loosening policy.</p></div>
+  </div>
+  <h3>Concrete outcomes</h3>
+  <ul>
+    <li><b>Cycle time:</b> reading, extraction and cross-checks that took a reviewer much of a day happen in seconds.</li>
+    <li><b>Consistency:</b> identical rules and thresholds applied to every applicant, removing desk-to-desk drift.</li>
+    <li><b>Earlier fraud catch:</b> tampering, income overstatement and remitter mismatches are scored up front.</li>
+    <li><b>Explainability:</b> an auditable "why" for every recommendation — rule outcomes plus model feature contributions.</li>
+  </ul>
+</div></section>
+<section id="how"><div class="wrap prose">
+  <div class="sec-kicker"><svg class="ic"><use href="#i-layers"/></svg> 03 · How It Works</div>
+  <h2 class="sec-title">From documents to a decision in 8 stages</h2>
+  <p>A submitted batch flows through eight stages. Each one takes a typed input and returns a typed output, so stages are independent, testable, and swappable. The upload path and the built-in persona path converge at the same assembly step.</p>
+  <table>
+    <thead><tr><th style="width:170px">Stage</th><th>What happens</th><th style="width:210px">Produces</th></tr></thead>
+    <tbody>
+      <tr><td><b>1 · OCR</b><div class="mono" style="font-size:11px;color:var(--faint)">ingest.ts</div></td><td>Document images / PDFs are read into text. In the demo, realistic HTML facsimiles are flattened to the plain text an OCR engine would emit, with a confidence score per document.</td><td><span class="mono">rawText + ocrConfidence</span></td></tr>
+      <tr><td><b>2 · Classify</b><div class="mono" style="font-size:11px;color:var(--faint)">classify.ts</div></td><td>Each page is categorised as PAN, Aadhaar, salary slip, employment letter, bank statement or loan form, with a confidence distribution across all types.</td><td><span class="mono">predictedType + scores[]</span></td></tr>
+      <tr><td><b>3 · Extract</b><div class="mono" style="font-size:11px;color:var(--faint)">extract.ts</div></td><td>Structured fields (name, PAN, DOB, income, employer, loan amount, bureau score…) are parsed from each document and merged into one applicant profile.</td><td><span class="mono">ApplicantProfile</span></td></tr>
+      <tr><td><b>4 · Validate</b><div class="mono" style="font-size:11px;color:var(--faint)">validate.ts</div></td><td>Nine checks reconcile the documents against each other: name match, PAN validity, DOB, declared-vs-verified income, employer, salary remitter, tenure, completeness, OCR quality.</td><td><span class="mono">ValidationCheck[]</span></td></tr>
+      <tr><td><b>5 · Fraud</b><div class="mono" style="font-size:11px;color:var(--faint)">fraud.ts</div></td><td>Tampering hints, malformed PAN, income overstatement, remitter mismatch and name variance are weighted into a 0–100 risk score.</td><td><span class="mono">FraudSignal[] + score</span></td></tr>
+      <tr><td><b>6 · Eligibility</b><div class="mono" style="font-size:11px;color:var(--faint)">eligibility.ts</div></td><td>Transparent policy rules (age, income floor, FOIR, bureau cutoff, tenure, loan-to-income) run alongside an explainable ML propensity model; both combine into a composite score.</td><td><span class="mono">EligibilityResult</span></td></tr>
+      <tr><td><b>7 · Summary</b><div class="mono" style="font-size:11px;color:var(--faint)">summary.ts</div></td><td>A plain-language narrative is generated for the underwriter — headline, strengths and concerns.</td><td><span class="mono">ApplicationSummary</span></td></tr>
+      <tr><td><b>8 · Routing</b><div class="mono" style="font-size:11px;color:var(--faint)">summary.ts</div></td><td>The file is cleared for straight-through processing or routed to a specialist queue with a priority and the reasons why.</td><td><span class="mono">ReviewRouting</span></td></tr>
+    </tbody>
+  </table>
+  <div class="callout info"><svg class="ic"><use href="#i-layers"/></svg><div>A richer visual of this pipeline, the data types and the layered architecture lives on the <a href="/architecture.html">Architecture page</a>.</div></div>
+</div></section>
+<section id="trace"><div class="wrap prose">
+  <div class="sec-kicker"><svg class="ic"><use href="#i-search"/></svg> 03b · Inside a Real Run</div>
+  <h2 class="sec-title">A worked trace — watch the data change at each stage</h2>
+  <p>To make the internals concrete, here is one real applicant from the demo — <b>Vikram Nair</b>, a ₹14,00,000 request — flowing through all eight stages. Every number below is exactly what the engine computes. (A clean contrast, Priya Sharma, is shown at the end.)</p>
+  <div class="card" style="border-left:3px solid #0891b2;margin:14px 0">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><span style="width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:#fff;font-weight:800;background:linear-gradient(145deg,#0891b2,#0b101c)">1</span><b style="font-size:16px">OCR Extraction</b><span class="badge demo">out: rawText + confidence</span></div>
+    <p>The uploaded payslip document is flattened to the plain text an OCR engine would emit, with a confidence score. The engine reads:</p>
+    <div style="font-family:var(--mono);font-size:12.5px;color:#0e7490;background:var(--bg);border:1px solid var(--border-soft);border-radius:10px;padding:12px 14px;white-space:pre-wrap">COASTAL SOFTWARE LLP
+Employer: COASTAL SOFTWARE LLP
+Employee Name: Vikram Nair
+Designation: Account Manager
+PAN: VK9NR22X1P
+Gross Pay: 58000   Net Pay: 48000
+—— ocrConfidence: 0.92 ——</div>
+  </div>
+  <div class="card" style="border-left:3px solid #1d4ed8;margin:14px 0">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><span style="width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:#fff;font-weight:800;background:linear-gradient(145deg,#1d4ed8,#0b101c)">2</span><b style="font-size:16px">Classification</b><span class="badge demo">out: predictedType</span></div>
+    <p>Keyword signatures are scored and softmax-normalised. For this page the distribution lands firmly on one type:</p>
+    <table><tbody>
+      <tr><td><b>SALARY_SLIP</b></td><td class="mono">98%</td><td style="width:60%"><div style="height:8px;background:#1d4ed8;width:98%;border-radius:6px"></div></td></tr>
+      <tr><td>EMPLOYMENT_LETTER</td><td class="mono">1%</td><td><div style="height:8px;background:#cbd5e1;width:4%;border-radius:6px"></div></td></tr>
+      <tr><td>LOAN_FORM</td><td class="mono">1%</td><td><div style="height:8px;background:#cbd5e1;width:3%;border-radius:6px"></div></td></tr>
+    </tbody></table>
+  </div>
+  <div class="card" style="border-left:3px solid #7c3aed;margin:14px 0">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><span style="width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:#fff;font-weight:800;background:linear-gradient(145deg,#7c3aed,#0b101c)">3</span><b style="font-size:16px">Field Extraction</b><span class="badge demo">out: ApplicantProfile</span></div>
+    <p>Fields from all six documents are parsed and merged into one consolidated profile:</p>
+    <div style="font-family:var(--mono);font-size:12.5px;color:#6d28d9;background:var(--bg);border:1px solid var(--border-soft);border-radius:10px;padding:12px 14px;white-space:pre-wrap">fullName: "Vikram Nair"      pan: "VK9NR22X1P"
+age: 35                       creditScore: 690
+netMonthlyIncomeSlip: 48000   avgBankCredits: 50000
+declaredMonthlyIncome: 150000 existingMonthlyEMIs: 12000
+employer: "COASTAL SOFTWARE LLP"  tenureMonths: 8
+loanAmount: 1400000           loanTenureMonths: 60</div>
+  </div>
+  <div class="card" style="border-left:3px solid #2563eb;margin:14px 0">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><span style="width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:#fff;font-weight:800;background:linear-gradient(145deg,#2563eb,#0b101c)">4</span><b style="font-size:16px">Cross-Document Validation</b><span class="badge demo">out: 9 checks</span></div>
+    <p>Each document is reconciled against the others. Four of the nine checks fire:</p>
+    <table><thead><tr><th>Check</th><th>Result</th><th>Evidence</th></tr></thead><tbody>
+      <tr><td>Completeness</td><td><span class="badge" style="background:#ecfdf5;color:#047857;border:1px solid #a7f3d0">pass</span></td><td>all 6 documents present</td></tr>
+      <tr><td>Name consistency</td><td><span class="badge" style="background:#fffbeb;color:#b45309;border:1px solid #fde68a">warn</span></td><td>"VIKRAM NAIR" vs "VIKRAM NAYAR" (Aadhaar) &mdash; 83% match</td></tr>
+      <tr><td>PAN validity</td><td><span class="badge" style="background:#fef2f2;color:#b91c1c;border:1px solid #fecaca">fail</span></td><td>VK9NR22X1P breaks the AAAAA9999A pattern</td></tr>
+      <tr><td>Income consistency</td><td><span class="badge" style="background:#fef2f2;color:#b91c1c;border:1px solid #fecaca">fail</span></td><td>declared ₹1,50,000 vs verified ₹50,000 &mdash; +200%</td></tr>
+      <tr><td>Salary remitter</td><td><span class="badge" style="background:#fef2f2;color:#b91c1c;border:1px solid #fecaca">fail</span></td><td>credited by "QUICKPAY WALLET", not "COASTAL SOFTWARE"</td></tr>
+      <tr><td>Employment tenure</td><td><span class="badge" style="background:#fffbeb;color:#b45309;border:1px solid #fde68a">warn</span></td><td>only 8 months at current employer</td></tr>
+    </tbody></table>
+  </div>
+  <div class="card" style="border-left:3px solid #dc2626;margin:14px 0">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><span style="width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:#fff;font-weight:800;background:linear-gradient(145deg,#dc2626,#0b101c)">5</span><b style="font-size:16px">Fraud &amp; Anomaly Detection</b><span class="badge" style="background:#fef2f2;color:#b91c1c;border:1px solid #fecaca">score: 100 / 100</span></div>
+    <p>Signals are weighted and summed, then capped at 100:</p>
+    <table><thead><tr><th>Signal</th><th>Risk</th><th>Weight</th></tr></thead><tbody>
+      <tr><td>Malformed PAN (VK9NR22X1P)</td><td>high</td><td class="mono">+25</td></tr>
+      <tr><td>Document anomalies &times;3 (invalid PAN on PAN / payslip / loan form)</td><td>medium</td><td class="mono">+60</td></tr>
+      <tr><td>Salary remitter mismatch</td><td>high</td><td class="mono">+28</td></tr>
+      <tr><td>Income overstatement (3&times; verified)</td><td>medium</td><td class="mono">+22</td></tr>
+      <tr><td>Identity name variance</td><td>low</td><td class="mono">+8</td></tr>
+      <tr><td>High exposure vs liquidity</td><td>low</td><td class="mono">+6</td></tr>
+      <tr><td><b>Total</b></td><td></td><td class="mono"><b>149 &rarr; 100</b></td></tr>
+    </tbody></table>
+  </div>
+  <div class="card" style="border-left:3px solid #d97706;margin:14px 0">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><span style="width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:#fff;font-weight:800;background:linear-gradient(145deg,#d97706,#0b101c)">6</span><b style="font-size:16px">Eligibility Scoring</b><span class="badge" style="background:#fef2f2;color:#b91c1c;border:1px solid #fecaca">composite: 0 / 100</span></div>
+    <p><b>Step A — EMI &amp; obligation ratio.</b> Using the reducing-balance formula on ₹14,00,000 at 12.5% for 60 months:</p>
+    <div style="font-family:var(--mono);font-size:12.5px;color:#b45309;background:var(--bg);border:1px solid var(--border-soft);border-radius:10px;padding:12px 14px;white-space:pre-wrap">proposed EMI  = ₹31,503 / month
+verified income = min(slip 48000, credits 50000) = 48000
+FOIR = (existing 12000 + EMI 31503) / 48000 = 90.6%   ✖ limit 50%</div>
+    <p style="margin-top:14px"><b>Step B — transparent rules.</b> Four pass, one hard-fails:</p>
+    <table><thead><tr><th>Rule</th><th>Need</th><th>Actual</th><th>Result</th></tr></thead><tbody>
+      <tr><td>Age band</td><td class="mono">21–60</td><td class="mono">35</td><td><span class="badge" style="background:#ecfdf5;color:#047857;border:1px solid #a7f3d0">pass</span></td></tr>
+      <tr><td>Income floor</td><td class="mono">≥ 25,000</td><td class="mono">48,000</td><td><span class="badge" style="background:#ecfdf5;color:#047857;border:1px solid #a7f3d0">pass</span></td></tr>
+      <tr><td>FOIR limit</td><td class="mono">≤ 50%</td><td class="mono">90.6%</td><td><span class="badge" style="background:#fef2f2;color:#b91c1c;border:1px solid #fecaca">fail ✖ hard</span></td></tr>
+      <tr><td>Bureau cutoff</td><td class="mono">≥ 650</td><td class="mono">690</td><td><span class="badge" style="background:#ecfdf5;color:#047857;border:1px solid #a7f3d0">pass</span></td></tr>
+      <tr><td>Tenure</td><td class="mono">≥ 6 mo</td><td class="mono">8 mo</td><td><span class="badge" style="background:#ecfdf5;color:#047857;border:1px solid #a7f3d0">pass</span></td></tr>
+      <tr><td>Loan-to-income</td><td class="mono">≤ 10&times;</td><td class="mono">2.4&times;</td><td><span class="badge" style="background:#ecfdf5;color:#047857;border:1px solid #a7f3d0">pass</span></td></tr>
+    </tbody></table>
+    <p style="margin-top:14px"><b>Step C — ML model contributions</b> (signed log-odds; red pulls toward decline):</p>
+    <table><tbody>
+      <tr><td style="width:40%">FOIR 90.6%</td><td class="mono" style="color:#b91c1c">−4.20</td><td><div style="height:8px;background:#dc2626;width:84%;border-radius:6px;margin-left:auto"></div></td></tr>
+      <tr><td>Fraud risk 100</td><td class="mono" style="color:#b91c1c">−3.60</td><td><div style="height:8px;background:#dc2626;width:72%;border-radius:6px;margin-left:auto"></div></td></tr>
+      <tr><td>Loan-to-income 2.4&times;</td><td class="mono" style="color:#047857">+1.07</td><td><div style="height:8px;background:#059669;width:22%;border-radius:6px"></div></td></tr>
+      <tr><td>Tenure 8 mo</td><td class="mono" style="color:#b91c1c">−0.47</td><td><div style="height:8px;background:#dc2626;width:10%;border-radius:6px;margin-left:auto"></div></td></tr>
+      <tr><td>Bureau 690 · income · savings</td><td class="mono" style="color:#b91c1c">−0.64</td><td><div style="height:8px;background:#dc2626;width:13%;border-radius:6px;margin-left:auto"></div></td></tr>
+    </tbody></table>
+    <div style="font-family:var(--mono);font-size:12.5px;color:#b45309;background:var(--bg);border:1px solid var(--border-soft);border-radius:10px;padding:12px 14px;white-space:pre-wrap;margin-top:12px">logit = −0.40 + (−7.84) = −8.24  →  P(approve) = 0.03%
+composite = 0.45×75(rules) + 0.55×0(ML) − 0.4×100(fraud) = −6 → 0
+max eligible at FOIR ≤ 50% ≈ ₹5,33,000  (requested ₹14,00,000)
+recommendation = DECLINE  (FOIR is a hard breach)</div>
+  </div>
+  <div class="card" style="border-left:3px solid #059669;margin:14px 0">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><span style="width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:#fff;font-weight:800;background:linear-gradient(145deg,#059669,#0b101c)">7</span><b style="font-size:16px">Summary Generation</b><span class="badge demo">out: narrative</span></div>
+    <p>A plain-language brief is composed for the underwriter:</p>
+    <div style="border-left:3px solid #059669;background:var(--surface2);border-radius:0 10px 10px 0;padding:12px 16px;font-size:14px;color:var(--dim)">
+      <b style="color:var(--text)">Vikram Nair · ₹14.00 L business-expansion loan — recommended for decline.</b><br/>
+      Vikram Nair, age 35, an account manager at Coastal Software LLP, requested ₹14,00,000 over 60 months. Verified income is ≈ ₹48,000 against a bureau score of 690; the proposed EMI of ₹31,503 produces a FOIR of 90.6%. The model estimates a 0% approval propensity; combined with 5/6 rules passed the composite is 0/100.
+      <div style="margin-top:8px"><b style="color:#b91c1c">Concerns:</b> FOIR 90.6% vs ≤ 50%; malformed PAN; declared income 3&times; verified; salary remitter mismatch.</div>
+    </div>
+  </div>
+  <div class="card" style="border-left:3px solid #9333ea;margin:14px 0">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><span style="width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:#fff;font-weight:800;background:linear-gradient(145deg,#9333ea,#0b101c)">8</span><b style="font-size:16px">Exception Routing</b><span class="badge" style="background:#fffbeb;color:#b45309;border:1px solid #fde68a">IN_REVIEW · HIGH</span></div>
+    <p>Although the recommendation is <b>decline</b>, the fraud score and failed checks force a human review rather than an automatic rejection. The file is routed to:</p>
+    <div style="font-family:var(--mono);font-size:12.5px;color:#6d28d9;background:var(--bg);border:1px solid var(--border-soft);border-radius:10px;padding:12px 14px;white-space:pre-wrap">queue    = "Fraud &amp; Risk Unit"
+priority = HIGH
+reasons  = [ "Validation failed: PAN validity",
+             "Validation failed: Income consistency",
+             "Elevated fraud risk score (100/100)" ]
+→ a human underwriter makes the final call.</div>
+  </div>
+  <div class="callout good"><svg class="ic"><use href="#i-shield"/></svg><div><b>Same pipeline, clean file:</b> run <b>Priya Sharma</b> (₹12 L) through the identical eight stages and all nine checks pass, fraud score is <b>0</b>, EMI ₹31,900 gives a FOIR of <b>33.5%</b>, the model propensity is high, the composite reaches <b>100/100</b>, and she is cleared for <b>straight-through approval</b> (still subject to human sign-off). Only the evidence differs — the logic is identical.</div></div>
+</div></section>
+<section id="models"><div class="wrap prose">
+  <div class="sec-kicker"><svg class="ic"><use href="#i-cpu"/></svg> 04 · AI &amp; ML Models</div>
+  <h2 class="sec-title">The intelligence, component by component</h2>
+  <p>Lumen is built around six AI/ML components. In this portfolio demo each runs as a lightweight, deterministic stand-in so the whole pipeline works in the browser with no backend — but every one is designed to be replaced by the corresponding production model behind the same typed interface. Both are stated below.</p>
+  <div class="callout info"><svg class="ic"><use href="#i-cpu"/></svg><div><b>Honest framing.</b> The demo does not call a trained neural network; it uses transparent heuristics that mimic model behaviour (confidence scores, feature attributions). The value shown is the <b>architecture and explainability</b>, which carry over directly to the real models.</div></div>
+  <div class="grid2">
+    <div class="model" style="--cc:var(--cyan)">
+      <div class="hd"><div class="ib"><svg class="ic"><use href="#i-scan"/></svg></div><div><div class="t">1 · OCR</div><div class="s">Optical character recognition</div></div></div>
+      <div><span class="badge demo">demo: HTML→text flattener</span> <span class="badge prod">prod: PaddleOCR / Tesseract</span></div>
+      <p>Turns document pixels into text with per-region confidence. Production uses a text-detection + recognition pipeline (CNN + CTC); the demo flattens realistic document facsimiles to the same text an OCR engine would output.</p>
+    </div>
+    <div class="model" style="--cc:var(--brand)">
+      <div class="hd"><div class="ib"><svg class="ic"><use href="#i-layers"/></svg></div><div><div class="t">2 · Document classification</div><div class="s">Which document is this?</div></div></div>
+      <div><span class="badge demo">demo: keyword signatures + softmax</span> <span class="badge prod">prod: LayoutLMv3 / Donut</span></div>
+      <p>Assigns a type and a confidence distribution. Production uses a layout-aware vision-text transformer that reads both words and their positions; the demo scores per-type keyword signatures and softmax-normalises them.</p>
+      <div class="f">P(type) = softmax(signatureHits · T)</div>
+    </div>
+    <div class="model" style="--cc:var(--violet)">
+      <div class="hd"><div class="ib"><svg class="ic"><use href="#i-search"/></svg></div><div><div class="t">3 · Key-information extraction</div><div class="s">Pull the fields out</div></div></div>
+      <div><span class="badge demo">demo: label + pattern parsing</span> <span class="badge prod">prod: token classification / Donut KIE</span></div>
+      <p>Extracts name, PAN, DOB, income, employer, loan terms and bureau score. Production fine-tunes a transformer for entity/field tagging; the demo uses labelled-field and regex patterns (PAN format, dates, masked IDs) with a coverage-driven confidence.</p>
+    </div>
+    <div class="model" style="--cc:var(--amber)">
+      <div class="hd"><div class="ib"><svg class="ic"><use href="#i-gauge"/></svg></div><div><div class="t">4 · Eligibility propensity</div><div class="s">Will this loan perform?</div></div></div>
+      <div><span class="badge demo">demo: logistic model (explainable)</span> <span class="badge prod">prod: XGBoost / gradient boosting</span></div>
+      <p>Estimates an approval/repayment propensity from the profile. Production trains gradient-boosted trees on historical repayment outcomes; the demo uses a logistic function over normalised features, which keeps the math transparent.</p>
+      <div class="f">logit = base + &Sigma; clamp(z&#7522;,−3,3)·w&#7522;<br/>P(approve) = 1 / (1 + e^−logit)</div>
+    </div>
+    <div class="model" style="--cc:var(--red)">
+      <div class="hd"><div class="ib"><svg class="ic"><use href="#i-alert"/></svg></div><div><div class="t">5 · Fraud &amp; anomaly</div><div class="s">Is anything off?</div></div></div>
+      <div><span class="badge demo">demo: weighted signal heuristics</span> <span class="badge prod">prod: anomaly models + image forensics</span></div>
+      <p>Scores tampering, malformed identifiers, income overstatement and remitter mismatch. Production adds document-image forensics (error-level analysis, copy-move detection) and velocity/graph checks across applications; the demo aggregates weighted signals into a 0–100 risk.</p>
+      <div class="f">risk = clamp(&Sigma; signalWeights, 0, 100)</div>
+    </div>
+    <div class="model" style="--cc:var(--green)">
+      <div class="hd"><div class="ib"><svg class="ic"><use href="#i-shield"/></svg></div><div><div class="t">6 · Explainability</div><div class="s">Why this score?</div></div></div>
+      <div><span class="badge demo">demo: SHAP-style attributions</span> <span class="badge prod">prod: SHAP / TreeExplainer</span></div>
+      <p>Every feature's signed contribution to the decision is shown as a bar chart in the app, so the "why" is visible, not a black box. The demo computes additive contributions directly; production derives the same shape from SHAP values.</p>
+    </div>
+  </div>
+  <h3>The eligibility model's features</h3>
+  <p>The propensity model reads seven normalised signals, each contributing to the log-odds: <span class="tag">bureau score</span><span class="tag">FOIR (obligation ratio)</span><span class="tag">verified income</span><span class="tag">employment tenure</span><span class="tag">loan-to-income</span><span class="tag">fraud risk</span><span class="tag">savings buffer</span></p>
+  <p>Its output is then blended with the transparent policy rules and a fraud penalty into a single composite score — so a strong model signal can never silently override a hard policy breach.</p>
+</div></section>
+<section id="stack"><div class="wrap prose">
+  <div class="sec-kicker"><svg class="ic"><use href="#i-react"/></svg> 05 · Technology</div>
+  <h2 class="sec-title">What it's built with — and why</h2>
+  <div class="grid2">
+    <div class="card"><h3><svg class="ic" style="color:var(--cyan)"><use href="#i-react"/></svg> Frontend</h3>
+      <p><b>React 18 + TypeScript</b> (strict), <b>Vite</b> for instant builds, <b>React Router</b> for navigation, <b>Recharts</b> for the gauges and explainability charts, <b>Framer Motion</b> for the staged pipeline animation, <b>Lucide</b> icons.</p>
+      <div class="k">Chosen for a fast, type-safe, component-driven UI with rich data-viz.</div></div>
+    <div class="card"><h3><svg class="ic" style="color:var(--amber)"><use href="#i-cpu"/></svg> Intelligence engine</h3>
+      <p>Eight <b>pure TypeScript modules</b> — one per stage — with no framework coupling. Deterministic and unit-testable, mirroring the API a Python service would expose.</p>
+      <div class="k">Chosen so the AI logic is isolated and swappable without touching the UI.</div></div>
+    <div class="card"><h3><svg class="ic" style="color:var(--green)"><use href="#i-db"/></svg> State &amp; data</h3>
+      <p><b>React Context</b> store with <b>localStorage</b> persistence; typed domain records in <span class="mono">types.ts</span>; synthetic personas and 12 realistic HTML document facsimiles under <span class="mono">public/samples</span>.</p>
+      <div class="k">Chosen to keep the demo fully client-side with Postgres-ready records.</div></div>
+    <div class="card"><h3><svg class="ic" style="color:var(--purple)"><use href="#i-shield"/></svg> Production targets</h3>
+      <p><b>FastAPI</b> services · <b>PaddleOCR / Tesseract</b> · <b>HuggingFace Transformers</b> (LayoutLM) · <b>Pydantic</b> schemas · <b>scikit-learn / XGBoost</b> · <b>PostgreSQL</b> · <b>Docker</b>.</p>
+      <div class="k">The suggested stack each engine stage is designed to drop into.</div></div>
+  </div>
+  <p style="margin-top:16px">The key design choice is the <strong>typed boundary</strong>: each stage is <span class="mono">input → output</span> with an explicit TypeScript interface that maps one-to-one to a Pydantic model. That is what lets the simulated engine become a real FastAPI + model service without rewriting the application.</p>
+</div></section>
+<section id="flow"><div class="wrap prose">
+  <div class="sec-kicker"><svg class="ic"><use href="#i-route"/></svg> 06 · End-to-End Flow</div>
+  <h2 class="sec-title">What a run actually looks like</h2>
+  <ul>
+    <li><b>Intake —</b> the applicant drops their documents (or an operator picks a case). Files are OCR'd and classified on the way in.</li>
+    <li><b>Processing —</b> the eight stages run and animate; the finished application is assembled and stored.</li>
+    <li><b>Review —</b> the underwriter opens a detail view with six tabs: Overview, Documents &amp; OCR, Validation, Fraud, Eligibility (rules + model explainability) and Summary — then approves, sends to review, or declines.</li>
+    <li><b>Queue —</b> anything flagged lands in the Review Queue, sorted by priority, with the exact reasons it was routed there.</li>
+    <li><b>Dashboard —</b> portfolio KPIs, decision mix and composite-vs-fraud trends update across all applications.</li>
+  </ul>
+  <h3>Two worked examples (synthetic)</h3>
+  <div class="grid2">
+    <div class="card acc" style="--cc:var(--green)"><h3><svg class="ic"><use href="#i-shield"/></svg> Priya Sharma → straight-through approve</h3>
+      <p>Six consistent documents, verified income ≈ ₹1.19L, bureau 788, FOIR ~33%. All nine validations pass, fraud score 0, composite 100. Cleared for straight-through processing (still subject to human sign-off).</p></div>
+    <div class="card acc" style="--cc:var(--red)"><h3><svg class="ic"><use href="#i-alert"/></svg> Vikram Nair → high-risk review</h3>
+      <p>Invalid PAN format, name variance (Nair vs Nayar), declared ₹1.5L vs verified ₹48K, and salary credited by "QUICKPAY WALLET" not the stated employer. Fraud score 100, FOIR ~91%. Routed to the <b>Fraud &amp; Risk Unit</b> at HIGH priority.</p></div>
+  </div>
+  <p style="margin-top:14px">Both files traverse the identical pipeline; only the evidence differs. That sameness is the point — consistent logic, different outcomes, every step explained.</p>
+</div></section>
+<section id="trust"><div class="wrap prose">
+  <div class="sec-kicker"><svg class="ic"><use href="#i-scale"/></svg> 07 · Trust &amp; Governance</div>
+  <h2 class="sec-title">Built to be safe, fair and auditable</h2>
+  <p>Credit decisions are high-stakes and regulated. Lumen is deliberately designed as an <strong>assistant, not an autopilot</strong>.</p>
+  <ul>
+    <li><b>Advisory by default —</b> the system recommends; an authorised underwriter makes the final call. No application is finalised without a human action.</li>
+    <li><b>Transparent rules + explainable ML —</b> hard policy thresholds are visible and auditable, and the model's per-feature contributions are charted, so a decline always has a traceable "why".</li>
+    <li><b>Human-in-the-loop routing —</b> any inconsistency, missing document or elevated fraud score forces the file to the right specialist queue instead of being silently auto-decided.</li>
+    <li><b>Fair-lending aware —</b> decisions are driven by financial and consistency signals; the explainability layer is what lets a lender test for and defend against bias.</li>
+    <li><b>Privacy —</b> identifiers like Aadhaar are shown masked; the demo uses only synthetic data, and a production build keeps PII in a controlled store, never in logs.</li>
+  </ul>
+  <div class="callout warn"><svg class="ic"><use href="#i-alert"/></svg><div><b>Important.</b> This is a portfolio demonstration on synthetic data. It is not a production credit system. Real lending decisions must follow the institution's approved credit policy and applicable regulation, with human oversight.</div></div>
+</div></section>
+<section id="limits"><div class="wrap prose">
+  <div class="sec-kicker"><svg class="ic"><use href="#i-target"/></svg> 08 · Limits &amp; Roadmap</div>
+  <h2 class="sec-title">What it isn't yet, and where it goes</h2>
+  <div class="grid2">
+    <div class="card acc" style="--cc:var(--amber)"><h3>Current limits</h3>
+      <p>Simulated models (heuristics, not trained networks); synthetic documents only; client-side storage; no real identity-bureau or bank-API integration; English-language documents.</p></div>
+    <div class="card acc" style="--cc:var(--green)"><h3>Production roadmap</h3>
+      <p>Swap each stage for its real model behind the same interface, add a FastAPI backend + PostgreSQL, wire live KYC/bureau APIs, train the eligibility model on historical outcomes, and add document-image forensics for fraud.</p></div>
+  </div>
+  <h3>How it would be deployed</h3>
+  <ul>
+    <li><b>Services —</b> containerised FastAPI endpoints per stage (OCR, classify/extract, score), orchestrated behind an API gateway.</li>
+    <li><b>Models —</b> LayoutLM for document understanding, XGBoost for eligibility, each versioned and monitored for drift.</li>
+    <li><b>Data —</b> PostgreSQL for applications and audit trails; object storage for documents; PII encrypted at rest.</li>
+    <li><b>Governance —</b> model cards, decision logs, and a human-review queue retained for every file.</li>
+  </ul>
+  <div class="callout good"><svg class="ic"><use href="#i-shield"/></svg><div><b>The takeaway.</b> Lumen shows an end-to-end, explainable loan document-intelligence pipeline with a production-ready architecture — automating the slow, error-prone reading and checking of lending documents while keeping humans firmly in control of the decision.</div></div>
+  <div class="toc" style="margin-top:26px">
+    <a href="/">← Open the app</a><a href="/architecture.html">Architecture diagram ↗</a>
+  </div>
+</div></section>
+<footer><div class="wrap">
+  <div class="logo" style="font-size:15px"><span class="mark" style="width:28px;height:28px"><svg class="ic"><use href="#i-spark"/></svg></span> Lumen Loan Intelligence</div>
+  <div style="margin-top:10px">Banking AI · Document Intelligence &amp; Loan Processing — portfolio demo. React 18 · TypeScript · Vite. Synthetic data only; all decisions advisory and human-reviewed.</div>
+</div></footer>
+</body>
+</html>

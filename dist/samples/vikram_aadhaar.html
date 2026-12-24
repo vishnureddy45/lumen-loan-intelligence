@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Aadhaar — Vikram Nayar</title>
+<style>
+  body { margin: 0; background: #eef1f5; font-family: "Segoe UI", Roboto, Arial, sans-serif; display: flex; justify-content: center; padding: 48px 16px; }
+  .card { width: 560px; background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 14px 40px rgba(20, 40, 80, .18); color: #1c1c1c; border: 1px solid #ddd; }
+  .top { height: 10px; background: linear-gradient(90deg, #ff9933, #ffffff, #138808); }
+  .head { display: flex; align-items: center; gap: 12px; padding: 14px 22px 6px; }
+  .logo { width: 46px; height: 46px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #c0392b, #8e1b10); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; }
+  .head .t { font-weight: 800; color: #b8341f; font-size: 15px; }
+  .head .s { color: #555; font-size: 12px; }
+  .body { display: flex; gap: 18px; padding: 10px 22px 22px; }
+  .photo { width: 104px; height: 128px; background: #e6e9ef; border: 1px solid #c3c9d4; border-radius: 4px; display: flex; align-items: center; justify-content: center; color: #8a93a3; font-size: 11px; flex-shrink: 0; }
+  .name { font-size: 22px; font-weight: 800; margin-bottom: 8px; }
+  .row { margin: 6px 0; font-size: 14px; }
+  .label { color: #666; }
+  .aadhaar { margin-top: 14px; font-size: 30px; letter-spacing: 7px; font-weight: 800; font-family: "Courier New", monospace; }
+  .foot { background: #f4f6fa; padding: 10px 22px; font-size: 12px; color: #777; border-top: 1px solid #e5e8ee; }
+  .qr { width: 86px; height: 86px; background: repeating-linear-gradient(45deg, #222 0 4px, #fff 4px 8px); border: 3px solid #fff; outline: 1px solid #ccc; margin-left: auto; flex-shrink: 0; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="top"></div>
+    <div class="head">
+      <div class="logo">UID</div>
+      <div>
+        <div class="t">&#2349;&#2366;&#2352;&#2340; &#2360;&#2352;&#2325;&#2366;&#2352; &middot; GOVERNMENT OF INDIA</div>
+        <div class="s">Unique Identification Authority of India (UIDAI) &middot; Aadhaar</div>
+      </div>
+    </div>
+    <div class="body">
+      <div class="photo">PHOTO</div>
+      <div style="flex:1">
+        <div class="name">Vikram Nayar</div>
+        <div class="row"><span class="label">Name:</span> Vikram Nayar</div>
+        <div class="row"><span class="label">DOB:</span> 18/04/1991</div>
+        <div class="row"><span class="label">Gender:</span> MALE</div>
+        <div class="row"><span class="label">Address:</span> 7, MG Road, Kochi, Kerala 682016</div>
+        <div class="aadhaar">XXXX XXXX 4408</div>
+      </div>
+      <div class="qr"></div>
+    </div>
+    <div class="foot">&#2310;&#2343;&#2366;&#2352; &#2310;&#2350; &#2310;&#2342;&#2350;&#2368; &#2325;&#2366; &#2309;&#2343;&#2367;&#2325;&#2366;&#2352; &mdash; Aadhaar is a proof of identity, not of citizenship.</div>
+  </div>
+</body>
+</html>
